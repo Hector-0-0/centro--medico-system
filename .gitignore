@@ -1,0 +1,37 @@
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+*.list
+
+#desktop 
+desktop/src/main/resources/config.properties
+desktop/SGH.config
+
+# Spring Boot
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+nbproject/private/
+
+
+# Maven wrapper (sí versionado: !.mvn excepción)
+!.mvn/wrapper/maven-wrapper.properties
+
+# Node.js / React
+node_modules/
+build/
+.env
+.env.local
+.env.production
+
+# OS
+.DS_Store
+Thumbs.db
