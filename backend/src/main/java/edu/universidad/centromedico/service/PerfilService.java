@@ -151,7 +151,7 @@ public class PerfilService {
         }
     }
 
-    /** Confirma la identidad antes de cualquier cambio (contraseñas en texto plano). */
+    /** Confirma la identidad antes de cualquier cambio (las contraseñas se guardan en texto plano). */
     private void verificarPassword(String id, String passwordActual) {
         String actual = jdbc.queryForObject(
             "SELECT password FROM usuarios WHERE id = ? AND eliminado = 0", String.class, id);

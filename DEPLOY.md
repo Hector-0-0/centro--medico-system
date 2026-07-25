@@ -71,8 +71,8 @@ ufw --force enable
 ## Paso 6 — Clonar, configurar el dominio y levantar
 
 ```bash
-git clone https://github.com/Hector-0-0/centro--medico-system.git
-cd centro--medico-system
+git clone https://github.com/Hector-0-0/centro-medico-system.git
+cd centro-medico-system
 
 # Define tu dominio (Caddy lo usa para el certificado)
 cp .env.example .env

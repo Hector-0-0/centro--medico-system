@@ -58,8 +58,8 @@ El centro médico de la UNI gestiona citas, atenciones, recetas y stock de medic
 Requiere Docker y Docker Compose. Levanta SQL Server + backend + frontend + Caddy (HTTPS) + n8n:
 
 ```bash
-git clone https://github.com/Hector-0-0/centro--medico-system.git
-cd centro--medico-system
+git clone https://github.com/Hector-0-0/centro-medico-system.git
+cd centro-medico-system
 
 # Dominio para el certificado de Caddy (en local, localhost)
 cp .env.example .env

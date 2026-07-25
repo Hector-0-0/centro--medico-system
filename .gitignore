@@ -21,7 +21,6 @@ desktop/SGH.config
 .settings/
 nbproject/private/
 
-
 # Maven wrapper (sí versionado: !.mvn excepción)
 !.mvn/wrapper/maven-wrapper.properties
 
