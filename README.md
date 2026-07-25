@@ -58,8 +58,8 @@ El centro médico de la UNI gestiona citas, atenciones, recetas y stock de medic
 Requiere Docker y Docker Compose. Levanta SQL Server + backend + frontend + Caddy (HTTPS) + n8n:
 
 ```bash
-git clone https://github.com/Hector-0-0/centro-medico-system.git
-cd centro-medico-system
+git clone https://github.com/Hector-0-0/Centro-medico-system.git
+cd Centro-medico-system
 
 # Dominio para el certificado de Caddy (en local, localhost)
 cp .env.example .env
@@ -86,7 +86,7 @@ docker compose down          # conserva los datos
 docker compose down -v       # borra también el volumen de la BD
 ```
 
-La base de datos se crea y siembra sola en el primer arranque (`config/DataInitializer.java` ejecuta `backend/src/main/resources/init_db.sql`). El esquema documentado está en [`docs/esquema-bd.sql`](docs/esquema-bd.sql).
+La base de datos se crea y siembra sola en el primer arranque (`config/DataInitializer.java` ejecuta `backend/src/main/resources/init_db.sql`). El esquema documentado está en [`docs/esquema-bd.sql`](docs/esquema-bd.sql) y el modelo de dominio en el [diagrama de clases](docs/diagrama-clases.md).
 
 ### Ejecución manual (sin Docker)
 

@@ -76,7 +76,7 @@ Los términos en negrita (HTTP, JSON, petición, REST...) se explican en el sigu
 ## Estructura de carpetas del apartado web
 
 ```
-centro-medico-system/
+Centro-medico-system/
 ├── backend/                 ← El cerebro (Java + Spring Boot)
 │   ├── src/main/java/edu/universidad/centromedico/
 │   │   ├── controller/      ← Reciben las peticiones HTTP (la "puerta")
