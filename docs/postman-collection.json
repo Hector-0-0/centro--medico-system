@@ -1,0 +1,302 @@
+{
+  "info": {
+    "name": "Centro Médico UNI — API",
+    "description": "Colección de la API REST del Centro Médico UNI (Spring Boot).\n\nUso:\n1. Ejecuta primero **Auth › Login** con unas credenciales de prueba; el token JWT se guarda solo en la variable {{token}} de la colección.\n2. El resto de peticiones ya lo envían como Bearer.\n\nCredenciales de prueba (init_db.sql):\n- ADMIN: ADM001 / adm123\n- DOCTOR: 70123456 / pass123\n- ESTUDIANTE: 202000154A / 1234\n- FARMACIA: FAR001 / far123\n\nAutorización por rol: cada carpeta requiere el rol indicado.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080", "type": "string" },
+    { "key": "token", "value": "", "type": "string" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.token) {",
+                  "  pm.collectionVariables.set('token', res.token);",
+                  "  console.log('Token guardado para el rol', res.rol);",
+                  "}",
+                  "pm.test('login ok', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"ADM001\",\n  \"password\": \"adm123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+          }
+        },
+        {
+          "name": "Usuario actual (/me)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/auth/me", "host": ["{{baseUrl}}"], "path": ["api", "auth", "me"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "description": "Requiere rol ADMIN (ADM001 / adm123).",
+      "item": [
+        {
+          "name": "Listar pacientes (estudiantes)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/estudiantes", "host": ["{{baseUrl}}"], "path": ["api", "estudiantes"] }
+          }
+        },
+        {
+          "name": "Crear paciente",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"202200999Z\",\n  \"password\": \"clave123\",\n  \"nombre\": \"Nuevo Paciente\",\n  \"dni\": \"77788899\",\n  \"carrera\": \"Ingenieria de Sistemas\",\n  \"email\": \"nuevo@uni.pe\",\n  \"fechaNacimiento\": \"2003-05-10\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/estudiantes", "host": ["{{baseUrl}}"], "path": ["api", "estudiantes"] }
+          }
+        },
+        {
+          "name": "Eliminar paciente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/estudiantes/202200999Z", "host": ["{{baseUrl}}"], "path": ["api", "estudiantes", "202200999Z"] }
+          }
+        },
+        {
+          "name": "Listar médicos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/doctores", "host": ["{{baseUrl}}"], "path": ["api", "doctores"] }
+          }
+        },
+        {
+          "name": "Crear médico",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"75678901\",\n  \"password\": \"clave123\",\n  \"nombre\": \"Dr. Nuevo Medico\",\n  \"especialidad\": \"Cardiologia\",\n  \"consultorio\": \"Consultorio 400\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/doctores", "host": ["{{baseUrl}}"], "path": ["api", "doctores"] }
+          }
+        },
+        {
+          "name": "Todas las citas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/citas", "host": ["{{baseUrl}}"], "path": ["api", "citas"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Doctor",
+      "description": "Requiere rol DOCTOR (70123456 / pass123).",
+      "item": [
+        {
+          "name": "Mis citas del día",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/citas/mias", "host": ["{{baseUrl}}"], "path": ["api", "citas", "mias"] }
+          }
+        },
+        {
+          "name": "Buscar diagnóstico CIE-10",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/cie?q=diab",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "cie"],
+              "query": [{ "key": "q", "value": "diab" }]
+            }
+          }
+        },
+        {
+          "name": "Medicamentos con stock",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/medicamentos/con-stock", "host": ["{{baseUrl}}"], "path": ["api", "medicamentos", "con-stock"] }
+          }
+        },
+        {
+          "name": "Atender cita (diagnóstico + receta)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"comentarios\": \"Controlar dieta y actividad fisica.\",\n  \"diagnosticos\": [\n    { \"idCie\": 2, \"observacion\": \"Control mensual\" }\n  ],\n  \"receta\": [\n    { \"idMedicamento\": \"MED-006\", \"dosis\": \"1 comprimido con el desayuno\", \"duracion\": \"30 dias\" }\n  ]\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/citas/2/atender", "host": ["{{baseUrl}}"], "path": ["api", "citas", "2", "atender"] }
+          }
+        },
+        {
+          "name": "Mi disponibilidad",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/disponibilidades", "host": ["{{baseUrl}}"], "path": ["api", "disponibilidades"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Estudiante",
+      "description": "Requiere rol ESTUDIANTE (202000154A / 1234).",
+      "item": [
+        {
+          "name": "Slots disponibles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/slots", "host": ["{{baseUrl}}"], "path": ["api", "slots"] }
+          }
+        },
+        {
+          "name": "Agendar cita",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idSlot\": 3,\n  \"motivo\": \"Chequeo cardiovascular de rutina\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/citas/agendar", "host": ["{{baseUrl}}"], "path": ["api", "citas", "agendar"] }
+          }
+        },
+        {
+          "name": "Mis citas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/citas/estudiante", "host": ["{{baseUrl}}"], "path": ["api", "citas", "estudiante"] }
+          }
+        },
+        {
+          "name": "Cancelar cita",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/citas/3/cancelar", "host": ["{{baseUrl}}"], "path": ["api", "citas", "3", "cancelar"] }
+          }
+        },
+        {
+          "name": "Descargar receta en PDF",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/citas/1/receta-pdf", "host": ["{{baseUrl}}"], "path": ["api", "citas", "1", "receta-pdf"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Farmacia",
+      "description": "Requiere rol FARMACIA (FAR001 / far123).",
+      "item": [
+        {
+          "name": "Recetas pendientes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/recetas/pendientes", "host": ["{{baseUrl}}"], "path": ["api", "recetas", "pendientes"] }
+          }
+        },
+        {
+          "name": "Detalle de receta",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/recetas/1/detalle", "host": ["{{baseUrl}}"], "path": ["api", "recetas", "1", "detalle"] }
+          }
+        },
+        {
+          "name": "Confirmar entrega (descuenta stock)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/recetas/1/entregar", "host": ["{{baseUrl}}"], "path": ["api", "recetas", "1", "entregar"] }
+          }
+        },
+        {
+          "name": "Gestión de stock (listar)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/medicamentos", "host": ["{{baseUrl}}"], "path": ["api", "medicamentos"] }
+          }
+        },
+        {
+          "name": "Nuevo medicamento",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"MED-007\",\n  \"nombre\": \"Salbutamol 100mcg\",\n  \"stock\": 60,\n  \"tipo\": \"inhalador\",\n  \"dosisMg\": 100\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/medicamentos", "host": ["{{baseUrl}}"], "path": ["api", "medicamentos"] }
+          }
+        },
+        {
+          "name": "Actualizar stock (valor absoluto)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stock\": 100\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/medicamentos/MED-005/stock", "host": ["{{baseUrl}}"], "path": ["api", "medicamentos", "MED-005", "stock"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Perfil",
+      "description": "Disponible para todos los roles autenticados.",
+      "item": [
+        {
+          "name": "Ver mi perfil",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/perfil", "host": ["{{baseUrl}}"], "path": ["api", "perfil"] }
+          }
+        }
+      ]
+    }
+  ]
+}
